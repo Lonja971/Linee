@@ -1,0 +1,68 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    color: blue;
+    background-color: #42c9ff;
+    height: 100vh;
+}
+
+.convert{
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.box {
+    min-height: 50px;
+    background-color: #fff;
+    border: 1px solid red;
+}
+
+#inputBox {
+    resize: vertical;
+    flex: 0 1 20%;
+    font-size: 200%;
+}
+
+.convert button {
+    flex: 0 1 auto;
+    height: 100px;
+}
+
+#resultBox {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    align-content: flex-start;
+    gap: 12px;
+    flex: 0 1 80%;
+    overflow-y: auto;
+}
+
+/*---DIA-LETTERS---*/
+
+.dia-letter {
+    display: block;
+    width: auto;
+    max-height: 100px;
+}
+.dia-line {
+    display: flex;
+}
+.dia-block {
+    width: 3px;
+    height: 3px;
+}
+.dia-block.full {
+    background-color: blue;
+}
+#resultBox .space {
+    width: 42px;
+}
