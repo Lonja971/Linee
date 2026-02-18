@@ -1,4 +1,5 @@
 function getSyllables(word) {
+    word = word.toLowerCase();
     let syllables = [];
     let i = 0;
 
@@ -20,6 +21,11 @@ function getSyllables(word) {
         }
 
         let consonantCount = i - consonantStart;
+
+        if (i >= word.length) {
+            syllables.push(word.slice(start));
+            break;
+        }
 
         if (consonantCount === 1) {
             i = consonantStart;

@@ -4,30 +4,67 @@
     box-sizing: border-box;
 }
 
+:root {
+    --font: #7EACB5;
+    --bg: #EDDCC6;
+    --red: #BF4646;
+    --font2: #FFF4EA;
+
+    --color1: #fdffe2;
+    --transparent-color1: #fdffe270;
+    --glass-color: #fdffe228;
+}
+
+._glass {
+  background: var(--glass-color);
+  color: var(--color1);
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(6.8px);
+  -webkit-backdrop-filter: blur(6.8px);
+  border: 2px solid var(--color1);
+}
+
 body {
-    color: blue;
-    background-color: #42c9ff;
+    background-color: var(--bg);
+    color: var(--font2);
     height: 100vh;
 }
 
 .convert{
-    padding: 20px 10px;
+    margin: 0 auto;
+    max-width: 400px;
+    padding: 20px 50px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     height: 100%;
+    background-color: var(--font);
 }
 
 .box {
     min-height: 50px;
-    background-color: #fff;
-    border: 1px solid red;
+    border: none;
+    padding: 20px;
+    border-radius: 15px;
 }
 
 #inputBox {
-    resize: vertical;
-    flex: 0 1 20%;
+    resize: none;
+    flex: 0 1 30%;
+    min-height: 200px;
     font-size: 200%;
+    border: 2px solid transparent;
+    color: var(--font2);
+}
+#inputBox::placeholder {
+    color: var(--font2);
+}
+
+#inputBox:focus {
+    outline: none;
+    border: 2px solid var(--dark-bg);
+    transition: all 0.3s ease 0s;
 }
 
 .convert button {
@@ -39,15 +76,20 @@ body {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    padding: 10px;
     align-content: flex-start;
-    gap: 12px;
-    flex: 0 1 80%;
+    column-gap: 24px;
+    row-gap: 16px;
+    flex: 0 1 100%;
     overflow-y: auto;
 }
 
 /*---DIA-LETTERS---*/
 
+.dia-word {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
 .dia-letter {
     display: block;
     width: auto;
@@ -61,7 +103,7 @@ body {
     height: 3px;
 }
 .dia-block.full {
-    background-color: blue;
+    background-color: var(--font2);
 }
 #resultBox .space {
     width: 42px;

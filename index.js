@@ -5,28 +5,35 @@ let convertType = "text-dia"
 
 function convert() {
     let value = inputBox.value.toLowerCase()
+    
+    // Розділяємо спеціальні символи пробілами
+    for (let char of specSymbols) {
+        value = value.replaceAll(char, ` ${char} `)
+    }
+    
     resultBox.innerHTML = "";
 
     if (convertType == "text-dia") {
-        value = value.split(" ")
+        value = value.split(" ").filter(word => word.length > 0)
 
         for (let i = 0; i < value.length; i++) {
             let textSyllables = getSyllables(value[i])
             let encryptedWord = enctyptDiaWord(textSyllables)
-    
-            for (let i = 0; i < encryptedWord.length; i++) {
-                addDiaLetter(encryptedWord[i])
+
+            const wordDiv = document.createElement("div")
+            wordDiv.classList.add("dia-word")
+
+            for (let j = 0; j < encryptedWord.length; j++) {
+                addDiaLetter(encryptedWord[j], wordDiv)
             }
 
-            if (i + 1 < value.length) {
-                addSpaceBlock()
-            }
+            resultBox.appendChild(wordDiv)
         }
 
     }
 }
 
-function addDiaLetter(letter) {
+function addDiaLetter(letter, container = resultBox) {
     if (!LETTERS_DIA[letter]) {return}
 
     const letterBlocks = LETTERS_DIA[letter]
@@ -51,13 +58,7 @@ function addDiaLetter(letter) {
         el.appendChild(lineEl)
     }
 
-    resultBox.appendChild(el)
-}
-
-function addSpaceBlock() {
-    const el = document.createElement("div")
-    el.classList.add("space")
-    resultBox.appendChild(el)
+    container.appendChild(el)
 }
 
 function enctyptDiaWord(wordSyllables) {
